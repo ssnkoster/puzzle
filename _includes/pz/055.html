@@ -1,0 +1,235 @@
+<div class="pz" id="bw-root"><style>
+.pz {
+--navy: #1f2a44;
+--accent: #d9822b;
+--green: #2f9e58;
+--red: #d1483f;
+--bg: #fdf7ef;
+--card: #ffffff;
+--line: #f0e2cd;
+}
+.pz * { box-sizing: border-box; }
+.pz, .pz { height: 100%; overflow-x: hidden; }
+.pz {
+margin: 0;
+font-family: -apple-system, BlinkMacSystemFont, 'Pretendard', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+background: var(--bg);
+color: var(--navy);
+}
+.pz .wrap { width: 100%; max-width: 760px; margin: 0 auto; padding: 0 clamp(10px,4vw,20px) 40px; }
+.pz .topBar { position: sticky; top: 0; z-index: 20; background: var(--bg); padding: 14px 0 10px; }
+.pz .badge {
+display: inline-block; background: var(--navy); color: white; font-weight: 700;
+font-size: 13px; letter-spacing: 0.05em; padding: 6px 14px; border-radius: 999px; margin-bottom: 8px;
+}
+.pz h1 { font-size: clamp(18px, 4.2vw, 22px); margin: 2px 0 2px; }
+.pz .sub { color: #6f6355; font-size: 13.5px; margin-bottom: 4px; }
+.pz .card {
+background: var(--card); border: 1px solid var(--line); border-radius: 16px;
+padding: 16px; margin-bottom: 14px; box-shadow: 0 2px 10px rgba(31,42,68,0.05);
+}
+.pz .puzzleCard { position: sticky; top: var(--topbar-h, 92px); z-index: 15; }
+.pz svg { width: 100%; max-width: 420px; display:block; margin: 0 auto; height: auto; overflow: visible; }
+.pz .legend { display:flex; justify-content:center; gap: 18px; margin-top: 8px; font-size: 13px; color:#6f6355; flex-wrap:wrap; }
+.pz .legend span { display:flex; align-items:center; gap: 5px; }
+.pz .legend .lv { font-weight: 800; color: var(--accent); }
+.pz .statusBar {
+margin-top: 8px; text-align: center; font-size: 15px; font-weight: 700;
+min-height: 26px; color: var(--accent); transition: color 0.3s ease;
+}
+.pz .statusBar.good { color: var(--green); }
+.pz .formulaBubble { text-align:center; font-size: 16.5px; font-weight: 800; color: var(--accent); min-height: 26px; }
+.pz .scratchpad {
+margin-top: 10px;
+display: flex;
+flex-wrap: wrap;
+gap: 8px;
+justify-content: center;
+min-height: 4px;
+}
+.pz .scratch-line {
+background: #fdf3e3;
+border: 1px solid #f0d9b0;
+color: #8a5212;
+font-weight: 800;
+font-size: 15px;
+padding: 6px 12px;
+border-radius: 10px;
+opacity: 0;
+transform: translateY(6px);
+animation: scratchIn 0.5s ease forwards;
+}
+@keyframes scratchIn {
+from { opacity: 0; transform: translateY(6px); }
+to { opacity: 1; transform: translateY(0); }
+}
+@keyframes popIn {
+0% { opacity: 0; transform: scale(0.4); }
+60% { opacity: 1; transform: scale(1.3); }
+100% { opacity: 1; transform: scale(1); }
+}
+.pz .pop { animation: popIn 0.6s ease; }
+.pz .hintsCard { display: flex; flex-direction: column; }
+.pz .hintList { max-height: 30vh; overflow-y: auto; margin-bottom: 10px; scroll-behavior: smooth; }
+.pz .hint-item { display: flex; gap: 10px; padding: 12px 4px; border-bottom: 1px dashed var(--line); animation: fadeIn 0.4s ease; }
+.pz .hint-item:last-child { border-bottom: none; }
+.pz .hint-num {
+flex-shrink: 0; width: 24px; height: 24px; background: var(--accent); color: white;
+border-radius: 50%; display: flex; align-items: center; justify-content: center;
+font-size: 12.5px; font-weight: 700;
+}
+.pz .hint-text { font-size: 14.5px; line-height: 1.5; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+.pz button {
+width: 100%; padding: 14px; font-size: 15.5px; font-weight: 700; border: none;
+border-radius: 12px; background: var(--navy); color: white; cursor: pointer; transition: opacity 0.2s;
+}
+.pz button:disabled { background: #c4b8a8; cursor: default; }
+.pz button:active { opacity: 0.85; }
+.pz .progress { display: flex; gap: 6px; margin-bottom: 12px; }
+.pz .dot { flex: 1; height: 5px; border-radius: 4px; background: var(--line); transition: background 0.3s; }
+.pz .dot.on { background: var(--accent); }
+.pz .resultCard {
+display:none; background: linear-gradient(135deg,#fdf3e3,#fbebd2); border: 1px solid #f0d9b0;
+border-radius: 18px; padding: 26px 18px; text-align:center; margin-bottom: 14px;
+opacity: 0; transform: translateY(8px) scale(0.97); transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.pz .resultCard.show { display:block; opacity:1; transform: translateY(0) scale(1); }
+.pz .resultCard .ans { font-size: 56px; font-weight: 800; color: var(--accent); margin: 8px 0; }
+.pz .resultCard .desc { font-size: 15px; color: #7a5521; line-height: 1.7; }
+.pz .source { font-size: 12px; color: #a09585; text-align: center; margin-top: 4px; line-height: 1.6; }
+.pz{background:var(--bg);border-radius:16px;padding:12px 0 4px;margin:12px 0 24px;font-family:inherit;line-height:normal}
+.pz .wrap{padding:0 clamp(10px,3vw,16px) 16px}
+.pz .topBar{position:static}
+.pz .puzzleCard{top:76px}
+.pz h1{margin:2px 0}
+.pz .sub{margin:0}
+.pz button{font-family:inherit}
+.pz .hintList{max-height:26vh}
+.pz .box rect{fill:#f3c27a;stroke:#9a6220;stroke-width:1.2;transition:fill .5s ease}
+.pz .box text{font-size:10px;font-weight:800;fill:#4a2f0d;text-anchor:middle;dominant-baseline:central}
+.pz .box{transition:transform 1.4s ease,opacity .9s ease}
+.pz .box.out{opacity:.18}
+.pz .box.found rect{fill:#7fd39a;stroke:#1f7a42;stroke-width:2.5}
+.pz .pan,.pz .beam{transition:transform 1.4s ease}
+.pz .beam{transform-origin:180px 34px}
+.pz .puzzleCard{padding:10px 12px}
+.pz .resultCard .ans{font-size:52px}
+.pz{height:auto}
+</style>
+<div class="wrap">
+<div class="topBar">
+<span class="badge">PUZZLE 055</span>
+<h1>⚖️ 가벼운 쿠키 상자 찾기</h1>
+<div class="sub">상자 24개 중 딱 1개만 가벼워요. 접시저울로 반드시 찾으려면 최소 몇 번?</div>
+</div>
+<div class="card puzzleCard">
+<svg viewBox="0 0 360 228" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="양팔저울과 번호가 붙은 쿠키 상자 24개">
+<path d="M180 34 V150" stroke="#1f2a44" stroke-width="7" stroke-linecap="round"/><path d="M146 154 H214" stroke="#1f2a44" stroke-width="8" stroke-linecap="round"/>
+<g class="pan bw-left"><path d="M80 34 L32 112 M80 34 L128 112" stroke="#8c99ad" stroke-width="1.5" fill="none"/><path d="M28 112 H132 Q120 126 80 126 Q40 126 28 112 Z" fill="#c9d1de" stroke="#1f2a44" stroke-width="1.5"/></g>
+<g class="pan bw-right"><path d="M280 34 L232 112 M280 34 L328 112" stroke="#8c99ad" stroke-width="1.5" fill="none"/><path d="M228 112 H332 Q320 126 280 126 Q240 126 228 112 Z" fill="#c9d1de" stroke="#1f2a44" stroke-width="1.5"/></g>
+<g class="beam"><rect x="76" y="31" width="208" height="6" rx="3" fill="#1f2a44"/><circle cx="80" cy="34" r="4" fill="#d9822b"/><circle cx="280" cy="34" r="4" fill="#d9822b"/></g>
+<circle cx="180" cy="34" r="7" fill="#d9822b" stroke="#1f2a44" stroke-width="2"/>
+<g class="bw-boxes"><g class="box" data-n="1" style="transform:translate(37px,186px)"><rect x="-9" y="-9" width="18" height="18" rx="3"/><text>1</text></g><g class="box" data-n="2" style="transform:translate(63px,186px)"><rect x="-9" y="-9" width="18" height="18" rx="3"/><text>2</text></g><g class="box" data-n="3" style="transform:translate(89px,186px)"><rect x="-9" y="-9" width="18" height="18" rx="3"/><text>3</text></g><g class="box" data-n="4" style="transform:translate(115px,186px)"><rect x="-9" y="-9" width="18" height="18" rx="3"/><text>4</text></g><g class="box" data-n="5" style="transform:translate(141px,186px)"><rect x="-9" y="-9" width="18" height="18" rx="3"/><text>5</text></g><g class="box" data-n="6" style="transform:translate(167px,186px)"><rect x="-9" y="-9" width="18" height="18" rx="3"/><text>6</text></g><g class="box" data-n="7" style="transform:translate(193px,186px)"><rect x="-9" y="-9" width="18" height="18" rx="3"/><text>7</text></g><g class="box" data-n="8" style="transform:translate(219px,186px)"><rect x="-9" y="-9" width="18" height="18" rx="3"/><text>8</text></g><g class="box" data-n="9" style="transform:translate(245px,186px)"><rect x="-9" y="-9" width="18" height="18" rx="3"/><text>9</text></g><g class="box" data-n="10" style="transform:translate(271px,186px)"><rect x="-9" y="-9" width="18" height="18" rx="3"/><text>10</text></g><g class="box" data-n="11" style="transform:translate(297px,186px)"><rect x="-9" y="-9" width="18" height="18" rx="3"/><text>11</text></g><g class="box" data-n="12" style="transform:translate(323px,186px)"><rect x="-9" y="-9" width="18" height="18" rx="3"/><text>12</text></g><g class="box" data-n="13" style="transform:translate(37px,212px)"><rect x="-9" y="-9" width="18" height="18" rx="3"/><text>13</text></g><g class="box" data-n="14" style="transform:translate(63px,212px)"><rect x="-9" y="-9" width="18" height="18" rx="3"/><text>14</text></g><g class="box" data-n="15" style="transform:translate(89px,212px)"><rect x="-9" y="-9" width="18" height="18" rx="3"/><text>15</text></g><g class="box" data-n="16" style="transform:translate(115px,212px)"><rect x="-9" y="-9" width="18" height="18" rx="3"/><text>16</text></g><g class="box" data-n="17" style="transform:translate(141px,212px)"><rect x="-9" y="-9" width="18" height="18" rx="3"/><text>17</text></g><g class="box" data-n="18" style="transform:translate(167px,212px)"><rect x="-9" y="-9" width="18" height="18" rx="3"/><text>18</text></g><g class="box" data-n="19" style="transform:translate(193px,212px)"><rect x="-9" y="-9" width="18" height="18" rx="3"/><text>19</text></g><g class="box" data-n="20" style="transform:translate(219px,212px)"><rect x="-9" y="-9" width="18" height="18" rx="3"/><text>20</text></g><g class="box" data-n="21" style="transform:translate(245px,212px)"><rect x="-9" y="-9" width="18" height="18" rx="3"/><text>21</text></g><g class="box" data-n="22" style="transform:translate(271px,212px)"><rect x="-9" y="-9" width="18" height="18" rx="3"/><text>22</text></g><g class="box" data-n="23" style="transform:translate(297px,212px)"><rect x="-9" y="-9" width="18" height="18" rx="3"/><text>23</text></g><g class="box" data-n="24" style="transform:translate(323px,212px)"><rect x="-9" y="-9" width="18" height="18" rx="3"/><text>24</text></g></g>
+</svg>
+<div class="formulaBubble"></div>
+<div class="statusBar"></div>
+<div class="scratchpad"></div>
+</div>
+<div class="resultCard">
+<div style="font-size:14px;font-weight:700;color:#7a5521;">반드시 찾을 수 있는 최소 횟수는</div>
+<div class="ans">3번</div>
+<div class="desc">매번 세 무리로 나누면 후보가 24개 → 8개 → 3개 → 1개로 줄어요.<br>2번은 결과가 9가지뿐이라 24개를 구별할 수 없어요.</div>
+</div>
+<div class="card hintsCard">
+<div class="progress"></div>
+<div class="hintList"></div>
+<button type="button">💡 힌트 보기 (1/5)</button>
+</div>
+<div class="source">
+영감을 받은 출처: Balance puzzle — Wikipedia (https://en.wikipedia.org/wiki/Balance_puzzle) · 고전 저울 퍼즐의 원리를 바탕으로 개수와 설정을 바꿔 새로 만든 문제예요.
+</div>
+</div>
+<script>
+(function(){
+var root=document.getElementById('bw-root');
+function q(s){return root.querySelector(s);}
+var hints=["상자를 하나씩 짝지어 올려도 찾을 수는 있어요. 운이 좋으면 금방 끝나지만, 이 문제는 <b>아무리 운이 나빠도</b> 반드시 찾을 수 있는 횟수를 물어요. 1개씩 비교하면 최악의 경우 몇 번일까요?", "접시저울이 알려 주는 결과는 몇 가지일까요? '왼쪽이 올라간다', '오른쪽이 올라간다' 말고도 하나가 더 있어요. 그 결과가 나왔다면 가벼운 상자는 어디에 있을까요?", "그러니 한 번 잴 때 상자를 두 무리가 아니라 <b>세 무리</b>로 나눌 수 있어요. 왼쪽 접시, 오른쪽 접시, 그리고 저울에 올리지 않은 무리예요. 어느 결과가 나와도 많이 남지 않으려면 세 무리의 크기가 어때야 할까요?", "작은 수부터 해 보세요. 상자가 3개라면 단 한 번으로 찾을 수 있어요. 그렇다면 9개는 몇 번이면 될까요? 3개씩 세 무리로 나눠 생각해 보세요.", "두 번 재면 결과의 조합은 모두 몇 가지일까요? 그 수를 24와 비교해 보세요. 그리고 24개를 처음에 셋으로 나눈 뒤, 남은 무리를 또 셋으로 나눠 가며 몇 번 만에 1개가 되는지 세어 보세요."];
+var shown=0, listEl=q('.hintList'), btn=q('button'), progEl=q('.progress');
+var boxes=root.querySelectorAll('.box'), L=q('.bw-left'), R=q('.bw-right'), beam=q('.beam');
+hints.forEach(function(){var d=document.createElement('div');d.className='dot';progEl.appendChild(d);});
+function wait(ms){return new Promise(function(r){setTimeout(r,ms);});}
+function setStatus(t,c){var s=q('.statusBar');s.textContent=t;s.className='statusBar'+(c?' '+c:'');}
+function setFormula(t){q('.formulaBubble').textContent=t;}
+function addScratch(t){var e=document.createElement('div');e.className='scratch-line';e.textContent=t;q('.scratchpad').appendChild(e);}
+function range(a,b){var r=[];for(var i=a;i<=b;i++)r.push(i);return r;}
+function move(n,x,y){boxes[n-1].style.transform='translate('+x+'px,'+y+'px)';}
+function home(n){move(n,37+((n-1)%12)*26,186+Math.floor((n-1)/12)*26);}
+function onPan(list,cx,dy){
+  list.forEach(function(n,i){
+    var row=Math.floor(i/4), count=Math.min(4,list.length-row*4);
+    move(n,cx-(count-1)*11+(i%4)*22,102-row*20+dy);
+  });
+}
+/* tilt: -1 = left pan up, 1 = right pan up, 0 = level */
+function scale(a,b,tilt){
+  var ly=tilt*14, ry=-tilt*14;
+  L.style.transform='translate(0px,'+ly+'px)';
+  R.style.transform='translate(0px,'+ry+'px)';
+  beam.style.transform='rotate('+(-tilt*8)+'deg)';
+  onPan(a,80,ly);onPan(b,280,ry);
+}
+async function weigh(no,a,b,aside,tilt,left,msg,note){
+  setStatus(no+'번째 재기: 두 접시에 '+a.length+'개씩, '+aside.length+'개는 내려놓아요','');
+  setFormula('');
+  scale(a,b,0);
+  await wait(3600);
+  setStatus('저울이 어떻게 될까요?','');
+  await wait(2200);
+  scale(a,b,tilt);
+  await wait(1900);
+  setStatus(msg,'');
+  await wait(3000);
+  a.concat(b,aside).forEach(function(n){if(left.indexOf(n)<0)boxes[n-1].classList.add('out');});
+  setFormula(note);
+  addScratch(no+'번째 → '+left.length+'개 남음');
+  await wait(3800);
+  scale([],[],0);
+  a.concat(b,aside).forEach(home);
+  await wait(2400);
+}
+async function run(){
+  btn.disabled=true;
+  await wait(1500);
+  setStatus('한 가지 경우를 따라가며 확인해 볼게요','');
+  setFormula('24개를 8개 · 8개 · 8개, 세 무리로!');
+  await wait(4200);
+  await weigh(1,range(1,8),range(9,16),range(17,24),1,range(9,16),'오른쪽이 올라갔어요! 가벼운 상자는 오른쪽에 있어요','왼쪽이 올라가면 1~8번, 수평이면 17~24번. 어느 쪽이든 8개!');
+  await weigh(2,[9,10,11],[12,13,14],[15,16],1,[12,13,14],'또 오른쪽이 올라갔어요!','8개는 3 · 3 · 2로. 어떤 결과든 많아야 3개!');
+  await weigh(3,[12],[13],[14],0,[14],'수평이에요! 그럼 올리지 않은 상자예요','3개는 1 · 1 · 1로. 어떤 결과든 딱 1개!');
+  boxes[13].classList.add('found');
+  setStatus('14번 상자를 찾았어요! 다른 상자였어도 3번이면 돼요 🎉','good');
+  setFormula('24개 → 8개 → 3개 → 1개');
+  await wait(4500);
+  setStatus('그런데 2번으로는 안 될까요?','');
+  setFormula('2번 재면 결과는 3 × 3 = 9가지뿐');
+  await wait(4200);
+  setFormula('9가지 결과로는 상자 24개를 모두 구별할 수 없어요 (9 < 24)');
+  await wait(4500);
+  q('.resultCard').classList.add('show');
+}
+btn.addEventListener('click',function(){
+  if(shown>=hints.length){return;}
+  var item=document.createElement('div');item.className='hint-item';
+  item.innerHTML='<div class="hint-num">'+(shown+1)+'</div><div class="hint-text">'+hints[shown]+'</div>';
+  listEl.appendChild(item);
+  progEl.children[shown].classList.add('on');
+  shown++;
+  listEl.scrollTop=listEl.scrollHeight;
+  if(shown<hints.length){btn.textContent='💡 힌트 보기 ('+(shown+1)+'/'+hints.length+')';}
+  else{shown++;
+    /* 마지막 힌트를 읽을 시간을 준 뒤 자동 공개 */
+    btn.disabled=true;btn.textContent='힌트를 모두 확인했어요 ✅ 잠시 뒤 정답이 공개돼요';setTimeout(run,12000);}
+});
+})();
+</script></div>
